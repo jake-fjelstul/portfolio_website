@@ -121,6 +121,14 @@
         </div>
         <div class="app-icon-label">Tiny World</div>
       </div>
+
+      <!-- Rift Icon -->
+      <div class="app-icon-item" data-project="rift" onclick="toggleProject('rift')">
+        <div class="app-icon-container">
+          <img src="{% static 'portfolio/img/rift-icon.png' %}" alt="Rift Icon" class="app-icon-img">
+        </div>
+        <div class="app-icon-label">Rift</div>
+      </div>
     </div>
 
     <!-- Project Details Display Area (Inline) -->
@@ -153,7 +161,7 @@
       </div>
 
       <!-- Tiny World Card -->
-      <div id="project-tiny-world" class="project-details-content">
+      <div id="project-tiny-world" class="project-details-content" data-game-src="{% static 'portfolio/unity/TinyWorld/index.html' %}">
         <div class="row justify-content-center">
           <div class="col-md-10 mb-4 shrink-card" style="margin: 0 auto;">
             <div class="card mac-3d-card mac-3d-card-inline" id="unity-card" style="cursor: default;">
@@ -162,7 +170,7 @@
                 <p class="card-text text-muted">Don't crash!</p>
 
                 <!-- Thumbnail -->
-                <div id="game-thumbnail" style="cursor: pointer; transition: transform 0.3s;" class="hover-lift">
+                <div style="cursor: pointer; transition: transform 0.3s;" class="hover-lift game-thumbnail">
                   <img src="{% static 'portfolio/img/tinyworld.png' %}" alt="Tiny World Thumbnail" class="img-fluid rounded shadow-sm"
                     style="max-height: 300px;" />
                 </div>
@@ -179,12 +187,48 @@
                 </p>
 
                 <!-- Game (hidden initially) -->
-                <div id="game-container"
+                <div class="game-container"
                   style="width: 100%; height: 600px; overflow: hidden; display: none; margin-top: 20px;">
-                  <iframe id="game-frame" src="" width="100%" height="100%" frameborder="0" allowfullscreen></iframe>
                 </div>
 
-                <button id="toggle-game" class="btn btn-outline-dark mt-3">Play Now</button>
+                <button class="btn btn-outline-dark mt-3 toggle-game-btn">Play Now</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rift Card -->
+      <div id="project-rift" class="project-details-content" data-game-src="{% static 'portfolio/unity/Rift/index.html' %}">
+        <div class="row justify-content-center">
+          <div class="col-md-10 mb-4 shrink-card" style="margin: 0 auto;">
+            <div class="card mac-3d-card mac-3d-card-inline" id="rift-card" style="cursor: default;">
+              <div class="card-body text-center" style="padding: 2.5rem;">
+                <h5 class="card-title">Rift</h5>
+                <p class="card-text text-muted">Escape the maze. Outrun the orb.</p>
+
+                <!-- Thumbnail -->
+                <div style="cursor: pointer; transition: transform 0.3s;" class="hover-lift game-thumbnail">
+                  <img src="{% static 'portfolio/img/rift.png' %}" alt="Rift Thumbnail" class="img-fluid rounded shadow-sm"
+                    style="max-height: 300px;" />
+                </div>
+
+                <!-- Summary -->
+                <p class="card-text mt-4">
+                  Rift is a 3D sci-fi maze escape game built in Unity (C#) and compiled to WebGL for browser play. Set
+                  inside a neon-lit labyrinth suspended in deep space, players must navigate branching corridors and
+                  tight corners while being pursued by a relentless glowing orb. Featuring high-contrast cyan and amber
+                  corridor lighting, sci-fi landmarks including a central rift monument and comm tower, and fast-paced
+                  spatial navigation, Rift challenges your route planning and reflexes as you race to find the exit
+                  before the orb closes in.
+                </p>
+
+                <!-- Game (hidden initially) -->
+                <div class="game-container"
+                  style="width: 100%; height: 600px; overflow: hidden; display: none; margin-top: 20px;">
+                </div>
+
+                <button class="btn btn-outline-dark mt-3 toggle-game-btn">Play Now</button>
               </div>
             </div>
           </div>
@@ -203,65 +247,78 @@
 
 <script>
   document.addEventListener("DOMContentLoaded", function () {
-    const toggleButton = document.getElementById("toggle-game");
-    const gameContainer = document.getElementById("game-container");
-    const thumbnail = document.getElementById("game-thumbnail");
-    const gameCard = document.querySelector("#project-tiny-world .col-md-10");
-
-    let isPlaying = false;
+    let activeGameProject = null;
     let activeProjectId = null;
 
-    function toggleGame() {
-      if (!isPlaying) {
-        // Create the iframe dynamically to load the game
-        const iframe = document.createElement("iframe");
-        iframe.id = "game-frame";
-        iframe.src = "{% static 'portfolio/unity/TinyWorld/index.html' %}";
-        iframe.style.width = "100%";
-        iframe.style.height = "100%";
-        iframe.style.border = "0";
-        iframe.setAttribute("allowfullscreen", "");
+    function stopActiveGame() {
+      if (!activeGameProject) return;
+      const gameContainer = activeGameProject.querySelector(".game-container");
+      const thumbnail = activeGameProject.querySelector(".game-thumbnail");
+      const toggleButton = activeGameProject.querySelector(".toggle-game-btn");
+      const gameCard = activeGameProject.querySelector(".col-md-10");
 
-        gameContainer.innerHTML = "";
-        gameContainer.appendChild(iframe);
-        gameContainer.style.display = "block";
-        thumbnail.style.display = "none";
-        toggleButton.textContent = "Stop";
-        
-        // Expand the card column width
-        gameCard.classList.remove("shrink-card");
-        gameCard.classList.add("expand-card");
-      } else {
-        // Remove the iframe completely to release WebGL contexts and WebAssembly memory
-        gameContainer.innerHTML = "";
-        gameContainer.style.display = "none";
-        thumbnail.style.display = "block";
-        toggleButton.textContent = "Play Now";
-        
-        // Shrink the card column width back
-        gameCard.classList.remove("expand-card");
-        gameCard.classList.add("shrink-card");
-      }
-      isPlaying = !isPlaying;
+      // Remove the iframe completely to release WebGL contexts and WebAssembly memory
+      gameContainer.innerHTML = "";
+      gameContainer.style.display = "none";
+      thumbnail.style.display = "block";
+      toggleButton.textContent = "Play Now";
+      gameCard.classList.remove("expand-card");
+      gameCard.classList.add("shrink-card");
+      activeGameProject = null;
     }
 
-    toggleButton.addEventListener("click", function (e) {
-      e.stopPropagation(); // Prevent toggles
-      toggleGame();
-    });
-    thumbnail.addEventListener("click", function (e) {
-      e.stopPropagation(); // Prevent toggles
-      toggleGame();
+    function toggleGame(projectEl) {
+      if (activeGameProject === projectEl) {
+        stopActiveGame();
+        return;
+      }
+
+      stopActiveGame();
+
+      const gameSrc = projectEl.dataset.gameSrc;
+      const gameContainer = projectEl.querySelector(".game-container");
+      const thumbnail = projectEl.querySelector(".game-thumbnail");
+      const toggleButton = projectEl.querySelector(".toggle-game-btn");
+      const gameCard = projectEl.querySelector(".col-md-10");
+
+      const iframe = document.createElement("iframe");
+      iframe.src = gameSrc;
+      iframe.style.width = "100%";
+      iframe.style.height = "100%";
+      iframe.style.border = "0";
+      iframe.setAttribute("allowfullscreen", "");
+
+      gameContainer.innerHTML = "";
+      gameContainer.appendChild(iframe);
+      gameContainer.style.display = "block";
+      thumbnail.style.display = "none";
+      toggleButton.textContent = "Stop";
+
+      gameCard.classList.remove("shrink-card");
+      gameCard.classList.add("expand-card");
+      activeGameProject = projectEl;
+    }
+
+    document.querySelectorAll(".project-details-content[data-game-src]").forEach(function (projectEl) {
+      const toggleButton = projectEl.querySelector(".toggle-game-btn");
+      const thumbnail = projectEl.querySelector(".game-thumbnail");
+
+      toggleButton.addEventListener("click", function (e) {
+        e.stopPropagation();
+        toggleGame(projectEl);
+      });
+      thumbnail.addEventListener("click", function (e) {
+        e.stopPropagation();
+        toggleGame(projectEl);
+      });
     });
 
     window.toggleProject = function(id) {
       const activeContent = document.getElementById('project-' + id);
       const activeIcon = document.querySelector(`.app-icon-item[data-project="${id}"]`);
-      
-      // Stop the game if it is playing when changing or closing projects
-      if (isPlaying) {
-        toggleGame();
-      }
+
+      // Stop any running game when changing or closing projects
+      stopActiveGame();
 
       // Hide all contents
       const contents = document.querySelectorAll('.project-details-content');
@@ -269,7 +326,7 @@
         content.classList.remove('show');
         content.style.display = 'none';
       });
-      
+
       // Deactivate all icons
       const icons = document.querySelectorAll('.app-icon-item');
       icons.forEach(icon => icon.classList.remove('active'));
@@ -282,7 +339,7 @@
           // Force layout reflow
           activeContent.offsetHeight;
           activeContent.classList.add('show');
-          
+
           // Scroll to card smoothly
           activeContent.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
