@@ -56,20 +56,11 @@ def django_projects(request):
 def timeline(request):
     return render(request, 'portfolio/timeline.html')
 
-def rust(request):
-    return render(request, 'portfolio/rust.html')
-
 def react(request):
     return render(request, 'portfolio/react.html')
 
 def writing(request):
     return render(request, 'portfolio/writing.html')
-
-def cpp_projects(request):
-    return render(request, 'portfolio/cpp.html')
-
-def java_projects(request):
-    return render(request, 'portfolio/java.html')
 
 def ai_page(request):
     return render(request, 'portfolio/ai.html')

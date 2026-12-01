@@ -50,68 +50,9 @@
     </div>
   </div>
 </section>
-<!-- CUSTOM STYLES FOR APP ICONS AND INLINE CARDS -->
+<!-- CUSTOM STYLES FOR HARDWARE ROBOTICS ICON -->
 <style>
-  .app-grid {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 3rem;
-  }
-  .app-icon-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    width: 160px;
-    cursor: pointer;
-    text-decoration: none;
-    color: inherit;
-  }
-  .app-icon-container {
-    position: relative;
-    width: 120px;
-    height: 120px;
-    border-radius: 26px;
-    padding: 0;
-    background: transparent;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
-  }
-  .app-icon-label {
-    margin-top: 0.75rem;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: #212529;
-    transition: color 0.3s ease, transform 0.3s ease;
-  }
-  .app-icon-item:hover .app-icon-container,
-  .app-icon-item.active .app-icon-container {
-    transform: translateY(-8px) scale(1.05);
-    box-shadow: 0 16px 32px rgba(6, 182, 212, 0.35), 0 0 15px rgba(6, 182, 212, 0.2);
-  }
-  .app-icon-item:hover .app-icon-label,
-  .app-icon-item.active .app-icon-label {
-    color: #06b6d4;
-  }
-
-  /* Inline Expandable/Collapse Card Transitions */
-  .project-details-container {
-    min-height: 0;
-    transition: all 0.4s ease;
-  }
-  .project-details-content {
-    display: none;
-    opacity: 0;
-    transform: translateY(15px);
-    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
-  }
-  .project-details-content.show {
-    opacity: 1;
-    transform: translateY(0);
-  }
   .mac-3d-card-inline {
-    margin: 0 auto;
     max-width: 800px;
   }
 
@@ -223,7 +164,7 @@
     <h2 class="text-center mb-5" data-aos="fade-up">Hardware Projects</h2>
 
     <!-- App Icon Grid -->
-    <div class="app-grid py-4" data-aos="fade-up" data-aos-delay="100">
+    <div class="app-grid app-grid--flat app-grid--cyan py-4" data-aos="fade-up" data-aos-delay="100">
       <!-- Desk Assistant Icon -->
       <div class="app-icon-item" data-project="desk-assistant" onclick="toggleProject('desk-assistant')">
         <div class="app-icon-container">
@@ -318,7 +259,7 @@
                 <h5 class="card-title">Desk Assistant</h5>
 
                 <!-- Project Image -->
-                <img src="{% static 'portfolio/img/desk-assistant.png' %}" alt="Desk Assistant" class="img-fluid mt-3 mb-3"
+                <img src="{% static 'portfolio/img/desk-assistant.webp' %}" alt="Desk Assistant" loading="lazy" decoding="async" class="img-fluid mt-3 mb-3"
                   style="max-height: 400px; width: auto; margin: 0 auto;">
 
                 <!-- Description Summary -->
@@ -333,7 +274,7 @@
 
                 <!-- Video -->
                 <div class="mt-4 mb-3">
-                  <video controls style="max-width: 60%; height: auto; margin: 0 auto; display: block;">
+                  <video controls preload="none" style="max-width: 60%; height: auto; margin: 0 auto; display: block;">
                     <source src="{% static 'portfolio/video/desk-assistant.mp4' %}" type="video/mp4">
                     Your browser does not support the video tag.
                   </video>
@@ -363,42 +304,6 @@
 </section>
 
 <script>
-  let activeProjectId = null;
-
-  function toggleProject(id) {
-    const activeContent = document.getElementById('project-' + id);
-    const activeIcon = document.querySelector(`.app-icon-item[data-project="${id}"]`);
-    
-    // Hide all contents
-    const contents = document.querySelectorAll('.project-details-content');
-    contents.forEach(content => {
-      content.classList.remove('show');
-      content.style.display = 'none';
-    });
-    
-    // Deactivate all icons
-    const icons = document.querySelectorAll('.app-icon-item');
-    icons.forEach(icon => icon.classList.remove('active'));
-
-    if (activeProjectId === id) {
-      activeProjectId = null;
-    } else {
-      if (activeContent) {
-        activeContent.style.display = 'block';
-        // Force layout reflow
-        activeContent.offsetHeight;
-        activeContent.classList.add('show');
-        
-        // Scroll to card smoothly
-        activeContent.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-      if (activeIcon) {
-        activeIcon.classList.add('active');
-      }
-      activeProjectId = id;
-    }
-  }
-
   document.addEventListener('DOMContentLoaded', function () {
     const heroSection = document.querySelector('.hardware-room-hero');
     const room = heroSection ? heroSection.querySelector('.room') : null;

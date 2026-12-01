@@ -51,23 +51,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    //Cpp
-    const cppHero = document.querySelector(".cpp-hero");
-    if (cppHero && typeof VANTA !== "undefined" && VANTA.NET) {
-        VANTA.NET({
-            el: cppHero,
-            mouseControls: true,
-            touchControls: true,
-            scale: 1.0,
-            scaleMobile: 1.0,
-            color: 0x333333,
-            backgroundColor: 0x0d0d0d,
-            points: 10,
-            maxDistance: 20,
-            spacing: 18
-        });
-    }
-
     //timeline
     const timelineHero = document.querySelector(".timeline-hero");
     if (timelineHero && typeof VANTA !== "undefined" && VANTA.NET) {
@@ -103,24 +86,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Rust
-    const rustHero = document.querySelector(".rust-hero");
-    if (rustHero && typeof VANTA !== "undefined" && VANTA.WAVES) {
-        VANTA.WAVES({
-            el: rustHero,
-            mouseControls: true,
-            touchControls: true,
-            scale: 2.0,
-            scaleMobile: 2.0,
-            color: 0x1c1c1c,
-            backgroundColor: 0x0a0a0a,
-            shininess: 30,
-            waveHeight: 22,
-            waveSpeed: 0.8,
-            zoom: 3.0
-        });
-    }
-
     // React
     const reactHero = document.querySelector(".react-hero");
     if (reactHero && typeof VANTA !== "undefined" && VANTA.NET) {
@@ -137,27 +102,11 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Python
+    // Python / Writing
     const pythonHero = document.querySelector(".python-hero");
     if (pythonHero && typeof VANTA !== "undefined" && VANTA.NET) {
         VANTA.NET({
             el: pythonHero,
-            mouseControls: true,
-            touchControls: true,
-            scale: 1.0,
-            scaleMobile: 1.0,
-            color: 0x1e2e3e,
-            backgroundColor: 0x0a0e14,
-            points: 11,
-            maxDistance: 50,
-            spacing: 16
-        });
-    }
-    // Projects - same as Unity
-    const projectsHero = document.querySelector(".projects-hero");
-    if (projectsHero && typeof VANTA !== "undefined" && VANTA.NET) {
-        VANTA.NET({
-            el: projectsHero,
             mouseControls: true,
             touchControls: true,
             scale: 1.0,
@@ -186,25 +135,45 @@ document.addEventListener("DOMContentLoaded", function () {
             spacing: 18
         });
     }
-
-    // Java
-    const javaHero = document.querySelector(".java-hero");
-    if (javaHero && typeof VANTA !== "undefined" && VANTA.WAVES) {
-        VANTA.WAVES({
-            el: javaHero,
-            mouseControls: true,
-            touchControls: true,
-            scale: 2.0,
-            color: 0x334455,
-            backgroundColor: 0x0f0f0f,
-            shininess: 10,
-            waveHeight: 10,
-            waveSpeed: 1.0,
-            zoom: 3.0
-        });
-    }
-
 });
+
+// Shared expandable app-icon project grid toggle
+(function () {
+    let activeProjectId = null;
+
+    window.toggleProject = function (id) {
+        const activeContent = document.getElementById("project-" + id);
+        const activeIcon = document.querySelector('.app-icon-item[data-project="' + id + '"]');
+
+        if (typeof window.onBeforeProjectToggle === "function") {
+            window.onBeforeProjectToggle(id, activeProjectId);
+        }
+
+        document.querySelectorAll(".project-details-content").forEach((content) => {
+            content.classList.remove("show");
+            content.style.display = "none";
+        });
+
+        document.querySelectorAll(".app-icon-item").forEach((icon) => {
+            icon.classList.remove("active");
+        });
+
+        if (activeProjectId === id) {
+            activeProjectId = null;
+        } else {
+            if (activeContent) {
+                activeContent.style.display = "block";
+                activeContent.offsetHeight;
+                activeContent.classList.add("show");
+                activeContent.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+            if (activeIcon) {
+                activeIcon.classList.add("active");
+            }
+            activeProjectId = id;
+        }
+    };
+})();
 
 
 

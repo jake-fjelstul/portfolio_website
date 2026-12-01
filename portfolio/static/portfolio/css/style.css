@@ -1913,24 +1913,32 @@ animation: statusPulse 2.5s infinite ease-in-out;
    WebGL / Graphic Acceleration Fallbacks
    ========================================== */
 
-/* Net-based heroes default background images */
+/* Net-based heroes default dark gradient (fallback image loaded only when WebGL is disabled) */
 .unity-hero,
-.cpp-hero,
 .timeline-hero,
 .react-hero,
 .python-hero,
-.projects-hero,
 .hardware-hero {
-  background: radial-gradient(circle at center, rgba(13, 13, 13, 0.4) 0%, #0a0a0a 100%), url('/static/portfolio/img/tech_net_fallback.png') no-repeat center center;
+  background: radial-gradient(circle at center, #121212 0%, #0a0a0a 100%);
+}
+
+.no-webgl .unity-hero,
+.no-webgl .react-hero,
+.no-webgl .python-hero,
+.no-webgl .hardware-hero {
+  background: radial-gradient(circle at center, rgba(13, 13, 13, 0.4) 0%, #0a0a0a 100%), url('/static/portfolio/img/tech_net_fallback.webp') no-repeat center center;
   background-size: cover;
 }
 
-/* Wave-based heroes default background images */
+/* Wave-based heroes default dark gradient */
 .hero-section,
-.django-hero,
-.rust-hero,
-.java-hero {
-  background: radial-gradient(circle at center, rgba(10, 10, 10, 0.4) 0%, #050505 100%), url('/static/portfolio/img/tech_wave_fallback.png') no-repeat center center;
+.django-hero {
+  background: radial-gradient(circle at center, #0e1620 0%, #050505 100%);
+}
+
+.no-webgl .hero-section,
+.no-webgl .django-hero {
+  background: radial-gradient(circle at center, rgba(10, 10, 10, 0.4) 0%, #050505 100%), url('/static/portfolio/img/tech_wave_fallback.webp') no-repeat center center;
   background-size: cover;
 }
 
@@ -1966,15 +1974,17 @@ animation: statusPulse 2.5s infinite ease-in-out;
 }
 
 .no-webgl .room-hero {
-  background: radial-gradient(circle at center, rgba(5, 14, 20, 0.45) 0%, #020a0e 100%), url('/static/portfolio/img/tech_wave_fallback.png') no-repeat center center !important;
+  background: radial-gradient(circle at center, rgba(5, 14, 20, 0.45) 0%, #020a0e 100%), url('/static/portfolio/img/tech_wave_fallback.webp') no-repeat center center !important;
   background-size: cover !important;
 }
 
 .no-webgl .hardware-room-hero {
-  background: radial-gradient(circle at center, rgba(20, 10, 0, 0.45) 0%, #0f0a05 100%), url('/static/portfolio/img/tech_net_fallback.png') no-repeat center center !important;
+  background: radial-gradient(circle at center, rgba(20, 10, 0, 0.45) 0%, #0f0a05 100%), url('/static/portfolio/img/tech_net_fallback.webp') no-repeat center center !important;
   background-size: cover !important;
-}.no-webgl .timeline-hero {
-  background: radial-gradient(circle at center, rgba(13, 13, 13, 0.4) 0%, #0a0a0a 100%), url('/static/portfolio/img/tech_net_fallback.png') no-repeat center center !important;
+}
+
+.no-webgl .timeline-hero {
+  background: radial-gradient(circle at center, rgba(13, 13, 13, 0.4) 0%, #0a0a0a 100%), url('/static/portfolio/img/tech_net_fallback.webp') no-repeat center center !important;
   background-size: cover !important;
 }
 
@@ -2412,4 +2422,108 @@ animation: statusPulse 2.5s infinite ease-in-out;
     transform: translateY(-5px) !important;
     box-shadow: 0 16px 36px rgba(10, 25, 47, 0.55) !important;
   }
+}
+
+/* ==========================================
+   App Icon Grid & Inline Expandable Cards
+   ========================================== */
+.app-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3rem;
+}
+
+.app-icon-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 160px;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.app-icon-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 26px;
+  padding: 14px;
+  background: #18181b;
+  border: 2px solid #27272a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+}
+
+.app-icon-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.app-grid--flat .app-icon-container {
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.app-grid--flat .app-icon-img {
+  border-radius: 26px;
+}
+
+.app-icon-label {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #212529;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.app-icon-item:hover .app-icon-container,
+.app-icon-item.active .app-icon-container {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 16px 32px rgba(99, 102, 241, 0.35), 0 0 15px rgba(99, 102, 241, 0.2);
+}
+
+.app-icon-item:hover .app-icon-label,
+.app-icon-item.active .app-icon-label {
+  color: #4f46e5;
+}
+
+.app-grid--cyan .app-icon-item:hover .app-icon-container,
+.app-grid--cyan .app-icon-item.active .app-icon-container {
+  box-shadow: 0 16px 32px rgba(6, 182, 212, 0.35), 0 0 15px rgba(6, 182, 212, 0.2);
+}
+
+.app-grid--cyan .app-icon-item:hover .app-icon-label,
+.app-grid--cyan .app-icon-item.active .app-icon-label {
+  color: #06b6d4;
+}
+
+.project-details-container {
+  min-height: 0;
+  transition: all 0.4s ease;
+}
+
+.project-details-content {
+  display: none;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}
+
+.project-details-content.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mac-3d-card-inline {
+  margin: 0 auto;
+  width: 100%;
 }
